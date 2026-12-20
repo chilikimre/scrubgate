@@ -1,5 +1,7 @@
 # scrubgate
 
+[![tests](https://github.com/chilikimre/scrubgate/actions/workflows/ci.yml/badge.svg)](https://github.com/chilikimre/scrubgate/actions/workflows/ci.yml)
+
 **Локальный шлюз-фильтр между вашим ИИ-агентом и сторонним LLM-API.**
 Скрывает секреты до отправки, ведёт локальный журнал «что ушло наружу» и чинит сломанные потоки ответов.
 
