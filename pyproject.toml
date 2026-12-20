@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scrubgate"
-version = "0.2.0"
+version = "0.2.1"
 description = "Local proxy between your AI coding agent and a third-party LLM gateway: redacts secrets, keeps a local audit log, repairs broken SSE streams."
 readme = "README.md"
 requires-python = ">=3.10"

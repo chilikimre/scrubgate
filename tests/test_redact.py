@@ -156,3 +156,14 @@ def test_mask_name_uses_word_boundaries():
     out, c, r = red("author: Ivanov, ivanov-tools, ivanovich, Ivan lives here", mask_names=["Ivan"])
     assert out.count("[REDACTED:name#") == 1 and "Ivanov," in out and "ivanovich" in out
     assert r.restore(out).startswith("author: Ivanov")
+
+
+def test_russian_keywords_in_names():
+    out, c, _ = red("пароль: hunter2hunter2, Токен = qwe123rty456uio, секретный_ключ: abcd1234efgh5678")
+    for s in ("hunter2hunter2", "qwe123rty456uio", "abcd1234efgh5678"):
+        assert s not in out, s
+    assert c["secret_value"] == 3
+    assert "пароль: [REDACTED" in out                      # the word itself stays readable
+    # plain words and prose are not touched
+    for safe in ("ключ: значение", "пароль: неизвестно", "токен = короткий", "секрет фирмы: не раскрывается"):
+        assert red(safe)[0] == safe, safe

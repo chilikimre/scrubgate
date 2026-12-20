@@ -39,9 +39,9 @@ PATTERNS: list[tuple[str, re.Pattern[str], int]] = [
 
 # NAME = value / "name": "value" where the name contains a secret-ish keyword.
 # The match starts at the keyword (not at the start of the word) so the engine stays linear.
-_KEYWORD = r"(?:api[_\-]?key|apikey|secret|token|passw(?:or)?d|passwd|pwd|private[_\-]?key|access[_\-]?key|auth[_\-]?key|credential)"
+_KEYWORD = r"(?:api[_\-]?key|apikey|secret|token|passw(?:or)?d|passwd|pwd|private[_\-]?key|access[_\-]?key|auth[_\-]?key|credential|парол|токен|секрет|ключ)"
 ASSIGN_RE = re.compile(
-    r"(?P<name>" + _KEYWORD + r"[A-Za-z0-9_.\-]{0,40})"
+    r"(?P<name>" + _KEYWORD + r"[\w.\-]{0,40})"
     r"(?P<sep>[\"']?\s*[:=]\s*[\"']?)"
     r"(?P<value>[^\s\"'`,;{}\[\]()<>]{8,})",
     re.IGNORECASE,
@@ -71,7 +71,7 @@ def looks_secret(value: str) -> bool:
         return False
     if value.isdigit():
         return False
-    if re.fullmatch(r"[A-Za-z_][A-Za-z_.]*", value):  # identifier / plain word, no digits
+    if re.fullmatch(r"[^\W\d](?:[^\W\d]|\.)*", value):  # identifier / plain word (any alphabet), no digits
         return False
     return True
 
